@@ -1,0 +1,33 @@
+{
+  "name": "sparse-event",
+  "version": "0.1.0",
+  "description": "Discrete-event model of sparse, routed-expert execution with a working-set cache and prefetch.",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/engine.test.js",
+    "example": "npm run build && node dist/examples/bursty-chat.js",
+    "bench": "npm run build && node dist/bench/benchmark.js",
+    "check": "npm test && npm run example && npm run bench"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}
